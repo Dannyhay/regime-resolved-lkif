@@ -1,0 +1,13 @@
+region,check,exact_equal,max_abs_diff,max_abs_diff_offset0,max_abs_calendar_mean_LAI_file_1981_2018,n_cells,n_cells_supplied,rows_primary,rows_GPP_file,rows_LAI_file,gpp_min_month,gpp_max_month,lai_min_month,lai_max_month,variable,scale_regional_sd
+China,SM: GPP-file rows 0:444 == LAI-file rows 12:456,1.0,0.0,0.1936975121498108,2.3338540692057947e-18,,,,,,,,,,,
+China,SSR: GPP-file rows 0:444 == LAI-file rows 12:456,1.0,0.0,91.33123016357422,1.593244377911156e-15,,,,,,,,,,,
+China,T: GPP-file rows 0:444 == LAI-file rows 12:456,1.0,0.0,9.999299049377441,1.360896239465779e-16,,,,,,,,,,,
+China,VPD: GPP-file rows 0:444 == LAI-file rows 12:456,1.0,0.0,1.6805436037383972,1.4928022138957064e-17,,,,,,,,,,,
+China,cells complete in all six variables 2004-2018,1.0,,,,169.0,169.0,180.0,444.0,456.0,,,,,,
+China,raw GPP / LAI climatological minimum month (1 = Jan) if row 264 = Jan 2004,1.0,,,,,,,,,1.0,6.0,1.0,8.0,,
+China,,,,,,169.0,,,,,,,,,GPP,38.041916820702724
+China,,,,,,169.0,,,,,,,,,LAI,0.09321567714078746
+China,,,,,,169.0,,,,,,,,,SM,0.029160215583273676
+China,,,,,,169.0,,,,,,,,,VPD,0.13673071895853411
+China,,,,,,169.0,,,,,,,,,T,1.1924228201385354
+China,,,,,,169.0,,,,,,,,,SSR,17.685866872459293

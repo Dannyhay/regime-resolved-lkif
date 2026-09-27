@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Mechanism or State Occupancy? Code and data for interpreting changes in land-atmosphere information flow"
+authors:
+  - family-names: Siddique
+    given-names: Fareeha
+  - family-names: Hagan
+    given-names: Daniel Fiifi Tawia
+    email: daniel.hagan@ugent.be
+    affiliation: Ghent University
+  - family-names: Wang
+    given-names: Guojie
+  - family-names: Zhang
+    given-names: Yikui
+  - family-names: Vannitsem
+    given-names: Stéphane
+version: "1.1.0"
+license: MIT
+repository-code: "https://github.com/Dannyhay/regime-resolved-lkif"
+preferred-citation:
+  type: unpublished
+  title: "Mechanism or State Occupancy? Interpreting Changes in Land-Atmosphere Information Flow"
+  authors:
+    - family-names: Siddique
+      given-names: Fareeha
+    - family-names: Hagan
+      given-names: Daniel Fiifi Tawia
+    - family-names: Wang
+      given-names: Guojie
+    - family-names: Zhang
+      given-names: Yikui
+    - family-names: Vannitsem
+      given-names: Stéphane
+  notes: "Manuscript prepared for Water Resources Research"
+  year: 2026

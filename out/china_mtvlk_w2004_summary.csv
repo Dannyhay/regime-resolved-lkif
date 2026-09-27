@@ -1,0 +1,3 @@
+region,design,run,n_series,months_forward,months_fill,first_forward_month,T_mean_fwd,T_mean_fill,b_mean_fwd,c_mean_fwd,frac_fwd_months_T_gt_err95
+China,C,2004-2018 record only (sensitivity),169,91,90,2011-05,0.02532422861606509,-0.004330916512950577,0.05335975844880852,0.34117037531909394,0.0
+China,R,2004-2018 record only (sensitivity),1,91,90,2011-05,0.008371419591163155,0.004023640945027263,0.026358565012270747,0.4005283643721654,0.0

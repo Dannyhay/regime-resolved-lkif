@@ -1,0 +1,9 @@
+region,check,exact_equal,n_cells,n_cells_supplied,rows_primary,rows_GPP_file,sm_clim_min,sm_clim_max,sm_min_month,variable,scale_regional_sd
+Amazon,"all-NaN LAI columns (0-based) == [357, 358, 378, 379]",1.0,521.0,525.0,180.0,444.0,,,,,
+Amazon,climate fields supplied as raw values (not anomalies): calendar-mean SM range,1.0,,,,,0.27478112632375606,0.4600661328658033,9.0,,
+Amazon,,,521.0,,,,,,,VPD,0.14373234900476428
+Amazon,,,521.0,,,,,,,T,0.5108213735960835
+Amazon,,,521.0,,,,,,,SSR,10.541786198603745
+Amazon,,,521.0,,,,,,,SM,0.016923087984972274
+Amazon,,,521.0,,,,,,,LAI,0.06691956788535616
+Amazon,,,521.0,,,,,,,GPP,55.21974390080748
