@@ -15,8 +15,8 @@ Framework (fixed by the paper):
     cluster-robust (by year) sandwich SEs.  Every regime reports a_r (=> rho_r = 1 + a_r) and the
     source persistence phi_r (lag-1 autocorrelation of SM inside the regime).
 
-Sections: Fig 4 (quintile law, within/between, regime means, rolling b_t and c_t with fixed-law
-nulls, Var(log|T|) split); 2003 event numbers used by code/fig_2003.py (Fig 6 a, b); Fig 7
+Sections: Fig. 5 (quintile law, within/between, regime means, rolling b_t and c_t with fixed-law
+nulls, Var(log|T|) split); 2003 event numbers used by code/fig_2003.py (Fig. 6a, b); Fig. S2
 (calibration of the early-vs-late period regime-contrast test, 1990-2006 vs 2007-2022).
 
 Implementation: all fits are OLS on stacked designs; per-(group, year) sufficient statistics
@@ -49,9 +49,9 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 
 SAT = 0.395                     # saturation floor (m3 m-3)
 B_BOOT, SEED = 300, 0
-N_NULL_4C = 200                 # fixed-law null realisations for Fig. 4c
-N_CAL, N_REP = 300, 200         # Fig. 7 calibration / evaluation replicates
-EARLY, LATE = (1990, 2006), (2007, 2022)   # Fig. 7 period contrast
+N_NULL_4C = 200                 # fixed-law null realisations for Fig. 5d
+N_CAL, N_REP = 300, 200         # Fig. S2 calibration / evaluation replicates
+EARLY, LATE = (1990, 2006), (2007, 2022)   # Fig. S2 period contrast
 if os.environ.get('QUICK'):
     B_BOOT, N_NULL_4C, N_CAL, N_REP = 30, 20, 30, 10
 EV03 = (63, 75)                 # 2003 Aug 3-14 (day 0 = 1 June)
@@ -225,8 +225,8 @@ frac_sat = float(((dc.SM >= SAT) & dc.ok).sum() / dc.ok.sum())
 log(f'CTL rows {len(dc)}, complete {dc.ok.sum()}, saturated fraction {frac_sat:.3f}, identified {dc.ident.sum()}')
 W = boot_weights(G, B_BOOT, SEED)                                    # year-block bootstrap weights (B, G)
 
-# =============================================================================== Fig 4a: quintile b
-log('Fig 4a: pooled and quintile fits')
+# =============================================================================== Fig. 5a: quintile b
+log('Fig. 5a: pooled and quintile fits')
 ident = dc.ident.to_numpy()
 smI = dc.SM.to_numpy()[ident]
 q_edges = np.quantile(smI, np.linspace(0, 1, 6)); q_edges[-1] = SAT
@@ -303,8 +303,8 @@ sat_row = pd.Series(dict(saturated_b=float(st_sat['b']), saturated_se=float(st_s
 sat_row.to_frame().T.to_csv(os.path.join(OUT, 'tsmp_saturated_fit.csv'), index=False)
 log(f"saturated-only fit: b={sat_row.saturated_b:.1f} se={sat_row.saturated_se:.1f} n={sat_row.saturated_n} sd(SM)={sat_row.saturated_sd_SM:.2e}")
 
-# =============================================================================== Fig 4b/c: within/between, regime means
-log('Fig 4b: within/between decomposition')
+# =============================================================================== Fig. 5b/c: within/between, regime means
+log('Fig. 5b: within/between decomposition')
 wb = rk.within_between(dc.SM.to_numpy()[ident], dc['T'].to_numpy()[ident], q5[ident])
 Sq = [fit_rows(dc, q5 == r, 'total')['S'] for r in range(5)]
 
@@ -335,8 +335,8 @@ wb_df = pd.DataFrame([dict(cov_total=wb['cov_total'], within=wb['within'], betwe
 wb_df.to_csv(os.path.join(OUT, 'tsmp_within_between.csv'), index=False)
 wb['table'].to_csv(os.path.join(OUT, 'tsmp_within_between_regimes.csv'), index=False)
 
-# =============================================================================== Fig 4d/e: rolling windows
-log('Fig 4d/e: rolling 30-day windows')
+# =============================================================================== Fig. 5d/e: rolling windows
+log('Fig. 5d/e: rolling 30-day windows')
 
 
 def day_suff(df, m, form='total'):
@@ -424,7 +424,7 @@ null_fit = pd.DataFrame([dict(null=k, rho_ar1=v['rho'], sd_mean=v['sd_day'].mean
 null_fit.to_csv(os.path.join(OUT, 'tsmp_rolling_null_fit.csv'), index=False)
 log(f"2003 b_t inside interaction band on {roll.in_interaction_band.mean():.2f} of windows, inside flat band {roll.in_flat_band.mean():.2f}")
 
-# =============================================================================== Fig 4f: Var(log|T|)
+# =============================================================================== Fig. 5f: Var(log|T|)
 
 
 def logvar_decomp(b, c):
@@ -443,7 +443,7 @@ lv = pd.DataFrame([dict(axis='calendar (climatological 30-d windows)', **logvar_
                    dict(axis='years (30-d window centred 8 Aug)', **logvar_decomp(per_year8['b'], per_year8['c']))])
 lv.to_csv(os.path.join(OUT, 'tsmp_logvar_decomp.csv'), index=False)
 
-# =============================================================================== 2003 event (Fig 6 a, b; drawn by fig_2003.py)
+# =============================================================================== 2003 event (Fig. 6a, b; drawn by fig_2003.py)
 log('2003 event numbers')
 IFbox = np.nanmedian(np.minimum(CTL['IFd'], 0.15).reshape(G, 92, -1), axis=2)           # daily box median, clipped
 oth = np.array([i for i in range(G) if i != i03])
@@ -487,8 +487,8 @@ w12_summary = numeric(pd.DataFrame([dict(
     if_event=if_ev, if_clim=if_cl, if_ratio=if_ratio, if_ratio_lo=np.percentile(if_ratio_bs, 2.5), if_ratio_hi=np.percentile(if_ratio_bs, 97.5))]))
 w12_summary.to_csv(os.path.join(OUT, 'tsmp_window12_summary.csv'), index=False)
 
-# =============================================================================== Fig 7: period-contrast calibration
-log('Fig 7: calibration of the early-vs-late regime-contrast test')
+# =============================================================================== Fig. S2: period-contrast calibration
+log('Fig. S2: calibration of the early-vs-late regime-contrast test')
 A_c = design(dc[ident], 'total'); y_c = dc.dT.to_numpy()[ident]
 beta_law, *_ = np.linalg.lstsq(A_c, y_c, rcond=None)                     # CTL law, full identified record
 rho_law, sd_law = ar1_from_resid(dc, ident, y_c - A_c @ beta_law)
@@ -792,7 +792,7 @@ L.append(f"- total form: b = {f(pt['b'])} [{f(pt['b_lo'])}, {f(pt['b_hi'])}] K d
          f"n_relax per cell = {f(pt['n_relax_per_cell'],0)}.")
 L.append(f"- direct form (ET as mediator): b = {f(pdr['b'])} [{f(pdr['b_lo'])}, {f(pdr['b_hi'])}]; a = {f(pdr['a'],3)}; T = {f(pdr['T'],4)} [{f(pdr['T_lo'],4)}, {f(pdr['T_hi'],4)}].")
 L.append(f"- fixed law without 2003 (used for occupancy predictions): b = {f(b_fixed)} ± {f(se_b_fixed)} (year-cluster SE).")
-L.append('\n## Figure 4a: b by SM quintile (total form; direct form alongside)')
+L.append('\n## Figure 5a: b by SM quintile (total form; direct form alongside)')
 L.append('n_relax/cell-year = n·h divided by (contributing cells × contributing years); it is the number printed in the tick labels.\n')
 L.append('| quintile | SM range | n | b [95% CI] | b direct [95% CI] | a_r | ρ_r=1+a | φ_r | c_r | T_r | n_relax/cell-year | ρ₁ |')
 L.append('|---|---|---|---|---|---|---|---|---|---|---|---|')
@@ -803,14 +803,14 @@ L.append(f'- H_law (all five b_r equal, total form), cluster-robust Wald χ²(4)
 L.append(f"- driest/wettest tercile b ratio = {f(terc_ratio['ratio'])} [{f(terc_ratio['lo'])}, {f(terc_ratio['hi'])}] "
          f"(b_dry = {f(tt_tot.b[0])}, b_mid = {f(tt_tot.b[1])}, b_wet = {f(tt_tot.b[2])}; a_dry = {f(tt_tot.a[0],3)}, a_mid = {f(tt_tot.a[1],3)}, a_wet = {f(tt_tot.a[2],3)}; "
          f"φ_dry = {f(tt_tot.phi[0],3)}, φ_mid = {f(tt_tot.phi[1],3)}, φ_wet = {f(tt_tot.phi[2],3)}).")
-L.append('\n## Figure 4b, c: within/between decomposition and regime means (SM quintiles)')
+L.append('\n## Figure 5b, c: within/between decomposition and regime means (SM quintiles)')
 L.append(f"- Cov(SM, T) = {wb['cov_total']:.4f} = within {wb['within']:.4f} + between {wb['between']:.4f}; between share = {f(wb['between_share'])} "
          f"[{f(wb_df.between_share_lo[0])}, {f(wb_df.between_share_hi[0])}].")
 L.append(f"- Var(T): between share = {f(wb_df.var_T_between_share[0])} [{f(wb_df.var_T_between_share_lo[0])}, {f(wb_df.var_T_between_share_hi[0])}].")
 L.append(f"- regime means (μ_SM, μ_T °C): " + '; '.join(f"{r.regime}: ({r.mu_SM:.3f}, {r.mu_T - 273.15:.1f})" for _, r in qt_tot.iterrows()) + '.')
 L.append(f"- mixture flow Σπ_r T_r = {f(mix_point,4)} [{f(wb_df.mixture_T_lo[0],4)}, {f(wb_df.mixture_T_hi[0],4)}] vs pooled T = {f(pt['T'],4)} [{f(pt['T_lo'],4)}, {f(pt['T_hi'],4)}] d⁻¹ "
          f"(ratio mixture/pooled = {f(mix_point / pt['T'])}).")
-L.append('\n## Figure 4d, e: rolling 30-day windows (identified cell-days, all cells pooled)')
+L.append('\n## Figure 5d, e: rolling 30-day windows (identified cell-days, all cells pooled)')
 mj = roll.set_index('centre'); jun, aug = mj.loc[15], mj.loc[75]
 L.append(f"- climatological b_t: range {f(roll.b.min())} to {f(roll.b.max())}; window centred 16 Jun b = {f(jun.b)} [{f(jun.b_lo)}, {f(jun.b_hi)}] vs 15 Aug b = {f(aug.b)} [{f(aug.b_lo)}, {f(aug.b_hi)}]; "
          f"a_t ranges {f(roll.a.min(),3)}–{f(roll.a.max(),3)}, φ_t ranges {f(roll.phi.min(),3)}–{f(roll.phi.max(),3)}; n_relax per cell per window {f(roll.n_relax_per_cell.min(),1)}–{f(roll.n_relax_per_cell.max(),1)}.")
@@ -828,7 +828,7 @@ verdict = ('inside the interaction-null band and outside the flat-null band' if 
 L.append(f'- Verdict: the 2003 b_t is {verdict}.')
 L.append(f"- Diagnostic: residual SD of the 2003 increments under the SM×doy law = {nulls['interaction']['sd_2003']:.2f} K d⁻¹ vs {nulls['interaction']['sd_null']:.2f} used by the null "
          f"(ratio {nulls['interaction']['sd_2003'] / nulls['interaction']['sd_null']:.2f}).")
-L.append('\n## Figure 4f: Var(log|T_t|) decomposition')
+L.append('\n## Figure 5f: Var(log|T_t|) decomposition')
 for _, r in lv.iterrows():
     L.append(f"- {r.axis}: Var(log|T|) = {r.var_logT:.4f}; Var(log|b|) = {r.var_logb:.4f} (b share {f(r.b_share)}), Var(log|c|) = {r.var_logc:.4f} (share {f(r.c_share)}), "
              f"2Cov = {r.cov2:.4f} (share {f(r.cov_share)}).")
@@ -842,7 +842,7 @@ L.append(f"- all 33 years pooled: window T = {ws.T_pooled:.4f} with year-block 9
          f"i.e. {(ws.T_pooled_hi - ws.T_pooled_lo) / ws.T_other_iqr:.2f}× the between-year IQR); pooled window b = {f(ws.b_pooled)} [{f(ws.b_pooled_lo)}, {f(ws.b_pooled_hi)}].")
 L.append(f"- n_relax per cell in the 2003 window = {ws.n_relax_per_cell_2003:.2f}.")
 L.append(f"- fixed-law occupancy prediction b_fixed × c_2003 = {f(b_fixed)} × {ws.c_2003:.4f} = {ws.occ_pred_2003:.4f} d⁻¹; rank among 33 years = {int(ws.rank_occ_2003)} (by |·|: {int(ws.rank_absocc_2003)}).")
-L.append('\n## Figure 7: calibration of the early-vs-late regime-contrast test (CTL, 1990–2006 vs 2007–2022)')
+L.append('\n## Figure S2: calibration of the early-vs-late regime-contrast test (CTL, 1990–2006 vs 2007–2022)')
 L.append(f"- generator: CTL law fitted on all identified cell-days (total form): a = {beta_law[1]:.3f}, b = {beta_law[2]:.2f}, g_R = {beta_law[3]:.4f}; AR(1) ρ = {rho_law:.3f}, "
          f"innovation SD {sd_law.min():.2f}–{sd_law.max():.2f} K d⁻¹ over the season; T simulated recursively from the observed 1 June T along the observed SM and R paths of each year. "
          f"Terciles of the full identified record at SM = {te[0]:.3f}, {te[1]:.3f}. Piecewise law for N2: b_r = {beta_pw[0, 2]:.2f}, {beta_pw[1, 2]:.2f}, {beta_pw[2, 2]:.2f} (dry, mid, wet).")
@@ -869,15 +869,15 @@ notes = [
     f"2003: the archived IF is {ws.if_ratio:.1f}× the other-year median in the event window, but the linear 12-day-window T_2003 = {ws.T_2003:.4f} d⁻¹ is near zero (rank {int(ws.rank_absT_2003)}/33 by |T|); "
     f"the fixed-law occupancy prediction ranks {int(ws.rank_absocc_2003)}/33. n_relax per cell in the window is {ws.n_relax_per_cell_2003:.1f} (not < 1: τ ≈ 4 d in this model). "
     f"The pooled-window CI width ({ws.T_pooled_hi - ws.T_pooled_lo:.4f}) is {(ws.T_pooled_hi - ws.T_pooled_lo) / ws.T_other_iqr:.2f}× the between-year IQR ({ws.T_other_iqr:.4f}).",
-    f"Fig 4d: the 2003 b_t leaves the SM×doy band in {int((~roll.in_interaction_band).sum())}/62 windows and the flat band in {int((~roll.in_flat_band).sum())}/62, mainly where b_2003 turns positive after 10 Aug; "
+    f"Fig. 5d: the 2003 b_t leaves the SM×doy band in {int((~roll.in_interaction_band).sum())}/62 windows and the flat band in {int((~roll.in_flat_band).sum())}/62, mainly where b_2003 turns positive after 10 Aug; "
     "the two null bands are nearly the same width, so the doy interaction adds little.",
     f"Var(log|T_t|) is b-dominated on both axes (b share {lv.b_share[0]:.2f} across the calendar, {lv.b_share[1]:.2f} across years).",
     f"Calibration: false-alarm rates of the studentised statistic are {N3r.loc['N1', 'rate_stud']:.3f}, {N3r.loc['N2', 'rate_stud']:.3f}, {N3r.loc['N3', 'rate_stud']:.3f} (N1, N2, N3); "
     f"unstudentised {N3r.loc['N1', 'rate_raw']:.3f}, {N3r.loc['N2', 'rate_raw']:.3f}, {N3r.loc['N3', 'rate_raw']:.3f}. Power of the studentised test at δ = 0.5, 1, 2, 3: "
     + ', '.join(f"{N3r.loc[f'A_{d}', 'rate_stud']:.2f}" for d in DELTAS) + f" (the CTL law's own b is {beta_law[2]:.2f}).",
     f"Observed early-vs-late: max |Δb_r|/se = {obs_stud:.2f}, calibrated p = {p_obs_stud:.3f}. Mean simulated se(Δb_mid) under N1 = {N3r.loc['N1', 'mean_se_mid']:.2f} vs observed se(Δb_mid) = {obs_df.se_db[1]:.2f}.",
-    'Fig 4d null: AR(1) innovation SD varies with day of season (15-day smoothed residual SD), a single ρ; dT is synthetic while T, SM, R follow the observed 2003 paths.',
-    f'Fig 7: identified cell-days only (SM < {SAT}); terciles fixed from the full identified record; year-cluster covariances within each period.',
+    'Fig. 5d null: AR(1) innovation SD varies with day of season (15-day smoothed residual SD), a single ρ; dT is synthetic while T, SM, R follow the observed 2003 paths.',
+    f'Fig. S2: identified cell-days only (SM < {SAT}); terciles fixed from the full identified record; year-cluster covariances within each period.',
     'No failures; no replicate counts were reduced.',
 ]
 for n in notes:

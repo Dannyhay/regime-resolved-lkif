@@ -18,4 +18,4 @@ python data/era5/download_era5_sites_fast.py --site trappes --start 1979-01-01 -
 
 Contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for any use of this information. Cite Muñoz-Sabater et al. (2021), https://doi.org/10.5194/essd-13-4349-2021, and Hersbach et al. (2020), https://doi.org/10.1002/qj.3803.
 
-Used by `code/era5_regime.py` (Fig. 8c–f).
+Used by `code/era5_regime.py` (Fig. 6c–f).

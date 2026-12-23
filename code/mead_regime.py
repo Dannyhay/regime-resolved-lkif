@@ -550,7 +550,7 @@ def figure3(REG, POOL, BOOT, HRS):
 
 
 def figure_a1(TAB2):
-    """Appendix: SWC median split x GPP tercile heatmap of b; no numbers; |t| < 2 hatched."""
+    """Supporting Information: SWC median split x GPP tercile heatmap of b; no numbers; |t| < 2 hatched."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle, Patch
     fs.setup()
@@ -803,7 +803,7 @@ def summary(REG, POOL, TAB2, BOOT, NULL, CROP, CROPFIT, HRS, HRB, QC):
     P('')
 
     # ------------------------------------------------------------ 2-D
-    P('### Appendix table (Fig. A1): SWC median split x GPP tercile (b +/- cluster se; t; n)')
+    P('### Supplementary table (Fig. S1): SWC median split x GPP tercile (b +/- cluster se; t; n)')
     P('')
     P('| site | SWC | GPP low | GPP mid | GPP high |')
     P('|---|---|---|---|---|')
@@ -911,8 +911,8 @@ def summary(REG, POOL, TAB2, BOOT, NULL, CROP, CROPFIT, HRS, HRB, QC):
     P('- The bootstrap resamples years with replacement (24 blocks); regime tercile thresholds are held fixed at '
       'their full-sample values.')
     P('- Law/occupancy SHARES are uninformative where T_dry - T_wet is near zero; read the parts and their CIs.')
-    P('- Fig. 3 carries no numbers; ratios are in the caption above. Fig. A1 (figures/figA1_mead_2d) is a heatmap '
-      'of b with |t| < 2 cells hatched; its numbers are the appendix table above and out/mead_2d.csv.')
+    P('- Fig. 3 carries no numbers; ratios are in the caption above. Fig. S1 (figures/figA1_mead_2d) is a heatmap '
+      'of b with |t| < 2 cells hatched; its numbers are the supplementary table above and out/mead_2d.csv.')
     P(f'- Correction to the previous version of this summary: the GPP-high column of the 2-D table has b >= 0 in '
       f'{int((hi_col.b >= 0).sum())} of {len(hi_col)} cells (previously misstated as 4 of 6), and b is not '
       'negative in every regime (the GPP-high tercile point estimates are positive, CIs spanning zero).')

@@ -8,4 +8,4 @@ Rebuild from the full AmeriFlux download:
 python data/mead_hr/extract_hourly.py <folder with the AMF_US-Ne?_FLUXNET_2001-2024_v1 folders>
 ```
 
-Licence and citation as for `data/mead/` (AmeriFlux, CC BY 4.0). Used by `code/mead_regime.py` for the within-day sensitivity (Fig. 4c).
+Licence and citation as for `data/mead/` (AmeriFlux, CC BY 4.0). Used by `code/mead_regime.py` for the within-day sensitivity (Fig. 3c).

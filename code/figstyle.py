@@ -1,4 +1,4 @@
-"""Shared matplotlib style for the HESS manuscript figures (Copernicus column widths)."""
+"""Shared matplotlib style for the manuscript figures."""
 import os
 import matplotlib as mpl
 import matplotlib.pyplot as plt

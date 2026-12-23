@@ -131,7 +131,7 @@ sc = pd.DataFrame(rows); sc.to_csv(f'{OUT}/synth_fig2_scaling.csv', index=False)
 asym = sc[sc['T'] >= 32]      # T = 16 d (4 relaxation times) is pre-asymptotic
 slope = np.polyfit(np.log(asym['T']), np.log(asym['rmse']), 1)[0]
 kappa = float(np.median(asym['rmse'] * np.sqrt(asym['T'] / 4.0)))   # in units of relaxation times: T/tau
-# the same constant with the finite-step bias removed, and the days needed for 80% power (Appendix C)
+# the same constant with the finite-step bias removed, and the days needed for 80% power (Text S8)
 kappa_spread = float(np.median(np.sqrt(asym['rmse'] ** 2 - asym['bias'] ** 2) * np.sqrt(asym['T'] / 4.0)))
 days80 = lambda kp, d: 4.0 / ((d * abs(b) / (1.959964 + 0.841621)) ** 2 / kp ** 2 - 4.0 / (25 * 92))
 pd.DataFrame([dict(slope=slope, kappa=kappa, kappa_bias_removed=kappa_spread,

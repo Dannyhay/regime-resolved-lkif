@@ -2,7 +2,7 @@
 
 Code and data for
 
-> Siddique, F., Hagan, D. F. T., Wang, G., Zhang, Y., and Vannitsem, S.: Mechanism or State Occupancy? Interpreting Changes in Land–Atmosphere Information Flow, manuscript prepared for *Water Resources Research*, 2026.
+> Siddique, F., Hagan, D. F. T., Wang, G., Zhang, Y., and Vannitsem, S.: Mechanism or State Occupancy? Interpreting Changes in Land–Atmosphere Information Flow, 2026.
 
 Repository: https://github.com/Dannyhay/regime-resolved-lkif
 
@@ -18,21 +18,21 @@ code/
                                   within/between decomposition, year-block bootstrap, rolling windows
   figstyle.py, _partial.py        shared figure style; helper that reuses parts of a script in the checks
   regime_schematic.py             Fig. 1: definition of a regime estimate
-  synthetic_figs.py               Fig. 2 (concept) and Fig. 3 (precision vs. process time), Appendix C numbers
-  persistence_contrast_check.py   Table B1
-  theory_checks.py                Table A1 and the split of T when only b is doubled (Sect. 2.2)
-  mead_regime.py                  Fig. 4, Fig. S1, Table S1: Mead flux towers (US-Ne1, US-Ne2, US-Ne3)
-  china_regime.py                 Fig. 5, Table D1 and Fig. S2 (Amazon), including a Python port of the
+  synthetic_figs.py               Fig. 2 (concept) and Fig. S3 (precision vs. process time); numbers in Text S8
+  persistence_contrast_check.py   Table S6
+  theory_checks.py                Table S5 and the split of T when only b is doubled (Sect. 2.2)
+  mead_regime.py                  Fig. 3, Fig. S1, Table S1: Mead flux towers (US-Ne1, US-Ne2, US-Ne3)
+  china_regime.py                 Fig. 4, Table S7 and Fig. S4 (Amazon), including a Python port of the
                                   time-varying LKIF estimator (MtvLK) of Zhou et al. (2024)
-  china_figs_from_csv.py          redraws Figs. 5 and S2 from the tables in out/ without re-estimation
+  china_figs_from_csv.py          redraws Figs. 4 and S4 from the tables in out/ without re-estimation
   china_reweighting.py            Table S2: contribution of the change in regime frequencies
   china_fixed_response_test.py    Table S3 (power) and the simulated range of the flow (Sect. 5.2)
-  tsmp_regime.py                  Figs. 6 and 7: TSMP France box, control run; tables used by Fig. 8a,b
+  tsmp_regime.py                  Fig. 5 and Fig. S2: TSMP France box, control run; tables used by Fig. 6a,b
   tsmp_season_check.py            change of the coefficient through the season (Sect. 5.3)
   partition_reference.py          between-regime shares against the single-line reference; Table S4
-  era5_regime.py                  ERA5-Land analysis at Trappes; tables used by Fig. 8c-f
-  era5_persistence_by_hour.py     persistence contrast by hour of day (Sect. 5.5)
-  fig_2003.py                     Fig. 8 (2003 heatwave), assembled from the TSMP and ERA5-Land tables
+  era5_regime.py                  ERA5-Land analysis at Trappes; tables used by Fig. 6c-f
+  era5_persistence_by_hour.py     persistence contrast by hour of day (Sect. 5.4)
+  fig_2003.py                     Fig. 6 (2003 heatwave), assembled from the TSMP and ERA5-Land tables
 third_party/
   mtvlk_matlab/                   reference MATLAB implementation of MtvLK (Zhou et al., 2024), used only to verify the port
 data/                             input data (see "Data" below and the README in each folder)
@@ -46,14 +46,14 @@ Figure files keep the names under which they were first drafted. In the paper th
 |---|---|---|
 | Fig. 1 | `fig_regimes` | `regime_schematic.py` |
 | Fig. 2 | `fig1_concept` | `synthetic_figs.py` |
-| Fig. 3 | `fig2_scaling` | `synthetic_figs.py` |
-| Fig. 4 | `fig3_mead` | `mead_regime.py` |
-| Fig. 5 | `fig_china` | `china_regime.py` |
-| Fig. 6 | `fig4_tsmp_regimes` | `tsmp_regime.py` |
-| Fig. 7 | `fig7_calibration` | `tsmp_regime.py` |
-| Fig. 8 | `fig6_2003` | `tsmp_regime.py` and `era5_regime.py`, then `fig_2003.py` |
+| Fig. 3 | `fig3_mead` | `mead_regime.py` |
+| Fig. 4 | `fig_china` | `china_regime.py` |
+| Fig. 5 | `fig4_tsmp_regimes` | `tsmp_regime.py` |
+| Fig. 6 | `fig6_2003` | `tsmp_regime.py` and `era5_regime.py`, then `fig_2003.py` |
 | Fig. S1 | `figA1_mead_2d` | `mead_regime.py` |
-| Fig. S2 | `figA2_amazon` | `china_regime.py` |
+| Fig. S2 | `fig7_calibration` | `tsmp_regime.py` |
+| Fig. S3 | `fig2_scaling` | `synthetic_figs.py` |
+| Fig. S4 | `figA2_amazon` | `china_regime.py` |
 
 `era5_regime.py` also writes a stand-alone diagnostic figure, `fig6_era5_2003`, which is not in the paper.
 

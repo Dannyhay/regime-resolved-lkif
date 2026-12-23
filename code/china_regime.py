@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 china_regime.py -- Southeast China application (main-text figure fig_china) and the Amazon comparison
-(appendix figure figA2_amazon) of regime-resolved linear Liang-Kleeman information flow (LKIF).
+(supplementary figure figA2_amazon) of regime-resolved linear Liang-Kleeman information flow (LKIF).
 
 Data (Siddique, Hagan, Wang, Docquier & Vannitsem, Earth Syst. Dynam. 2026, doi:10.5194/esd-17-1551-2026):
     data/china/01-China_GPP.mat  GPP, SM, SSR, T, VPD  444 x 169  (Jan 1982 - Dec 2018; climate = anomalies)

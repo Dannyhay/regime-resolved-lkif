@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trappes, hour of day: does the persistence contrast explain the sign change of b_h?  (main text Sect. 5.5)
+"""Trappes, hour of day: does the persistence contrast explain the sign change of b_h?  (main text Sect. 5.4)
 
 k_h is the slope of hourly temperature on soil moisture at hour h with the same controls (Z500, T850); the prediction is
 b_h = k_h (phi_h - rho_h).  Intervals of k_h and of (fitted - predicted) come from 200 year-block bootstrap draws.

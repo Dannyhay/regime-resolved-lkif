@@ -12,7 +12,7 @@ Script `code/tsmp_regime.py` (Figure 6 drawn by `code/fig_2003.py` from the CSVs
 - direct form (ET as mediator): b = 0.03 [-0.38, 0.43]; a = -0.148; T = -0.0002 [-0.0024, 0.0024].
 - fixed law without 2003 (used for occupancy predictions): b = -1.32 ± 0.20 (year-cluster SE).
 
-## Figure 4a: b by SM quintile (total form; direct form alongside)
+## Figure 5a: b by SM quintile (total form; direct form alongside)
 n_relax/cell-year = n·h divided by (contributing cells × contributing years); it is the number printed in the tick labels.
 
 | quintile | SM range | n | b [95% CI] | b direct [95% CI] | a_r | ρ_r=1+a | φ_r | c_r | T_r | n_relax/cell-year | ρ₁ |
@@ -25,13 +25,13 @@ n_relax/cell-year = n·h divided by (contributing cells × contributing years); 
 - H_law (all five b_r equal, total form), cluster-robust Wald χ²(4) = 2.6, p = 0.62 (for the caption).
 - driest/wettest tercile b ratio = 0.84 [0.35, 1.77] (b_dry = -1.53, b_mid = -0.63, b_wet = -1.82; a_dry = -0.245, a_mid = -0.245, a_wet = -0.252; φ_dry = 0.878, φ_mid = 0.778, φ_wet = 0.935).
 
-## Figure 4b, c: within/between decomposition and regime means (SM quintiles)
+## Figure 5b, c: within/between decomposition and regime means (SM quintiles)
 - Cov(SM, T) = -0.0839 = within -0.0072 + between -0.0768; between share = 0.91 [0.90, 0.93].
 - Var(T): between share = 0.06 [0.04, 0.07].
 - regime means (μ_SM, μ_T °C): Q1: (0.103, 19.0); Q2: (0.186, 17.7); Q3: (0.238, 17.3); Q4: (0.288, 16.9); Q5: (0.359, 16.4).
 - mixture flow Σπ_r T_r = 0.0010 [0.0004, 0.0016] vs pooled T = 0.0082 [0.0055, 0.0117] d⁻¹ (ratio mixture/pooled = 0.12).
 
-## Figure 4d, e: rolling 30-day windows (identified cell-days, all cells pooled)
+## Figure 5d, e: rolling 30-day windows (identified cell-days, all cells pooled)
 - climatological b_t: range -2.00 to -0.61; window centred 16 Jun b = -1.44 [-2.02, -0.88] vs 15 Aug b = -0.66 [-1.17, -0.21]; a_t ranges -0.297–-0.242, φ_t ranges 0.971–0.981; n_relax per cell per window 164.8–216.2.
 - 2003 alone: b_t range -3.01 to 1.89; 16 Jun -2.86, 15 Aug 1.89; a_2003 range -0.459–-0.151.
 - climatological c_t: range -0.0069 to -0.0051 (16 Jun -0.0051 [-0.0064, -0.0040], 15 Aug -0.0054 [-0.0067, -0.0040]); 2003 c_t range -0.0113 to -0.0013 (16 Jun -0.0113, 15 Aug -0.0020); 2003 c_t lies outside the climatological 95% CI in 26/62 windows.
@@ -40,7 +40,7 @@ n_relax/cell-year = n·h divided by (contributing cells × contributing years); 
 - Verdict: the 2003 b_t is NOT cleanly separated by the two nulls (it leaves both bands in a minority of windows, and the two bands are about equally wide).
 - Diagnostic: residual SD of the 2003 increments under the SM×doy law = 2.00 K d⁻¹ vs 2.18 used by the null (ratio 0.92).
 
-## Figure 4f: Var(log|T_t|) decomposition
+## Figure 5f: Var(log|T_t|) decomposition
 - calendar (climatological 30-d windows): Var(log|T|) = 0.1033; Var(log|b|) = 0.0653 (b share 0.63), Var(log|c|) = 0.0095 (share 0.09), 2Cov = 0.0285 (share 0.28).
 - years (30-d window centred 8 Aug): Var(log|T|) = 1.7448; Var(log|b|) = 1.0609 (b share 0.61), Var(log|c|) = 0.4561 (share 0.26), 2Cov = 0.2278 (share 0.13).
 
@@ -52,7 +52,7 @@ n_relax/cell-year = n·h divided by (contributing cells × contributing years); 
 - n_relax per cell in the 2003 window = 3.96.
 - fixed-law occupancy prediction b_fixed × c_2003 = -1.32 × -0.0041 = 0.0054 d⁻¹; rank among 33 years = 22 (by |·|: 22).
 
-## Figure 7: calibration of the early-vs-late regime-contrast test (CTL, 1990–2006 vs 2007–2022)
+## Figure S2: calibration of the early-vs-late regime-contrast test (CTL, 1990–2006 vs 2007–2022)
 - generator: CTL law fitted on all identified cell-days (total form): a = -0.247, b = -1.37, g_R = 0.0034; AR(1) ρ = 0.129, innovation SD 2.03–2.36 K d⁻¹ over the season; T simulated recursively from the observed 1 June T along the observed SM and R paths of each year. Terciles of the full identified record at SM = 0.197, 0.279. Piecewise law for N2: b_r = -1.53, -0.63, -1.82 (dry, mid, wet).
 - statistic: max_r |b_r(late) − b_r(early)| / se_r with se_r² = V_early + V_late (year-cluster variances; the periods share no years); unstudentised max_r |Δb_r|. Thresholds (95th percentiles of 300 N1 datasets): studentised 2.57, unstudentised 1.366 K d⁻¹ per m³ m⁻³.
 
@@ -79,11 +79,11 @@ Observed early-vs-late test on CTL:
 - No detectable regime dependence of b across SM quintiles (H_law p = 0.62; dry/wet tercile ratio 0.84 [0.35, 1.77]). b is small (-1.37 K d⁻¹ per m³ m⁻³, i.e. -0.12 K d⁻¹ per SD of SM) and vanishes in the direct form (b_direct = 0.03), so the SM→T increment effect is carried by ET. a_r and φ_r are also nearly regime-invariant (a: -0.258 to -0.240; φ: 0.59 to 0.89); regime dependence of T_r enters through c_r.
 - Mixture flow Σπ_r T_r is 0.12 of the pooled T: 91% of Cov(SM, T) is between-regime (dry→hot) while only 6% of Var(T) is.
 - 2003: the archived IF is 5.2× the other-year median in the event window, but the linear 12-day-window T_2003 = -0.0009 d⁻¹ is near zero (rank 32/33 by |T|); the fixed-law occupancy prediction ranks 22/33. n_relax per cell in the window is 4.0 (not < 1: τ ≈ 4 d in this model). The pooled-window CI width (0.0128) is 1.03× the between-year IQR (0.0125).
-- Fig 4d: the 2003 b_t leaves the SM×doy band in 11/62 windows and the flat band in 17/62, mainly where b_2003 turns positive after 10 Aug; the two null bands are nearly the same width, so the doy interaction adds little.
+- Fig. 5d: the 2003 b_t leaves the SM×doy band in 11/62 windows and the flat band in 17/62, mainly where b_2003 turns positive after 10 Aug; the two null bands are nearly the same width, so the doy interaction adds little.
 - Var(log|T_t|) is b-dominated on both axes (b share 0.63 across the calendar, 0.61 across years).
 - Calibration: false-alarm rates of the studentised statistic are 0.055, 0.040, 0.030 (N1, N2, N3); unstudentised 0.055, 0.035, 0.240. Power of the studentised test at δ = 0.5, 1, 2, 3: 0.13, 0.21, 0.77, 0.98 (the CTL law's own b is -1.37).
 - Observed early-vs-late: max |Δb_r|/se = 2.14, calibrated p = 0.100. Mean simulated se(Δb_mid) under N1 = 0.70 vs observed se(Δb_mid) = 1.64.
-- Fig 4d null: AR(1) innovation SD varies with day of season (15-day smoothed residual SD), a single ρ; dT is synthetic while T, SM, R follow the observed 2003 paths.
-- Fig 7: identified cell-days only (SM < 0.395); terciles fixed from the full identified record; year-cluster covariances within each period.
+- Fig. 5d null: AR(1) innovation SD varies with day of season (15-day smoothed residual SD), a single ρ; dT is synthetic while T, SM, R follow the observed 2003 paths.
+- Fig. S2: identified cell-days only (SM < 0.395); terciles fixed from the full identified record; year-cluster covariances within each period.
 - No failures; no replicate counts were reduced.
 - Runtime 1.6 min.

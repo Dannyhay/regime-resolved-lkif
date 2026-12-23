@@ -166,7 +166,7 @@ Filter applied to both t and t+1 (the increment uses LE_{t+1}); tercile threshol
 | US-Ne3 | daily LE_F_MDS_QC >= 0.8 | 0.53 | 2.01 | wet > mid > dry | dry > mid > wet | yes / yes |
 | US-Ne3 | measured fraction >= 0.8 | 0.52 | 2.65 | wet > mid > dry | dry > mid > wet | yes / yes |
 
-### Appendix table (Fig. A1): SWC median split x GPP tercile (b +/- cluster se; t; n)
+### Supplementary table (Fig. S1): SWC median split x GPP tercile (b +/- cluster se; t; n)
 
 | site | SWC | GPP low | GPP mid | GPP high |
 |---|---|---|---|---|
@@ -265,7 +265,7 @@ Units: b in K d-1 per % (vol.) SWC; T in d-1.
 - Residual lag-1 autocorrelation (pooled): US-Ne1 -0.057; US-Ne2 -0.060; US-Ne3 -0.090. Regime-level rho1 uses consecutive rows of the same year, which are not always consecutive days.
 - The bootstrap resamples years with replacement (24 blocks); regime tercile thresholds are held fixed at their full-sample values.
 - Law/occupancy SHARES are uninformative where T_dry - T_wet is near zero; read the parts and their CIs.
-- Fig. 3 carries no numbers; ratios are in the caption above. Fig. A1 (figures/figA1_mead_2d) is a heatmap of b with |t| < 2 cells hatched; its numbers are the appendix table above and out/mead_2d.csv.
+- Fig. 3 carries no numbers; ratios are in the caption above. Fig. S1 (figures/figA1_mead_2d) is a heatmap of b with |t| < 2 cells hatched; its numbers are the supplementary table above and out/mead_2d.csv.
 - Correction to the previous version of this summary: the GPP-high column of the 2-D table has b >= 0 in 3 of 6 cells (previously misstated as 4 of 6), and b is not negative in every regime (the GPP-high tercile point estimates are positive, CIs spanning zero).
 - Hourly extract check: daily means of the hourly LE, SW_IN, TA and SWC_F_MDS_1 reproduce the daily file.
 - Measurement gaps are regime-dependent: the fraction of daytime hours with measured LE and SW_IN is US-Ne1 dry 0.86 / wet 0.79, US-Ne2 dry 0.91 / wet 0.82, US-Ne3 dry 0.90 / wet 0.85; under the strict daily filter n(dry) / n(wet) = US-Ne1 570 / 403, US-Ne2 624 / 421, US-Ne3 551 / 466. Gap-filled LE (MDS look-up on SW_IN, TA, VPD) is therefore over-represented in the wet tercile of the full-sample daily fits.

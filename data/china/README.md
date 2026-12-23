@@ -13,4 +13,4 @@ In the China files the climate variables are anomalies and GPP/LAI are raw value
 
 Sources: GPP and LAI from GLASS (Liang et al., 2021, https://doi.org/10.1175/BAMS-D-18-0341.1), aggregated from 8-day to monthly; SM from ERA5-Land (0–289 cm, thickness-weighted); T, SSR and VPD from ERA5. Please cite Siddique et al. (2026) and the original products when you use these series.
 
-Used by `code/china_regime.py` (Fig. 5, Fig. S2).
+Used by `code/china_regime.py` (Fig. 4, Fig. S4).

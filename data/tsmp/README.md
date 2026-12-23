@@ -17,4 +17,4 @@ Information-flow cells that the original computation never processed were stored
 
 Source: Zhang, Y., Hagan, D. F. T., Miralles, D. G., Goergen, K., and Kollet, S.: Information flow causality reveals land–atmosphere coupling dynamics during compound dry–hot events in Europe, Climate Dynamics, https://doi.org/10.1007/s00382-026-08499-0, 2026; simulation code and data: https://doi.org/10.26165/JUELICH-DATA/2JHQSU. Please cite both when you use this file.
 
-Used by `code/tsmp_regime.py` (Figs. 6 and 7) and, through its tables, `code/fig_2003.py` (Fig. 8a, b).
+Used by `code/tsmp_regime.py` (Figs. 5 and S2) and, through its tables, `code/fig_2003.py` (Fig. 6a, b).

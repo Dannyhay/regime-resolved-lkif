@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table B1: the persistence-contrast identities b = k (phi - rho) and T = k^2 Var(X)/Var(Y) (phi - rho) on synthetic data.
+"""Table S6: the persistence-contrast identities b = k (phi - rho) and T = k^2 Var(X)/Var(Y) (phi - rho) on synthetic data.
 
 Y_t = M_t + k X_t with M and X independent Ornstein-Uhlenbeck processes (relaxation rates lamY and lamX
 per day, unit noise), sampled daily for 4000 days (exact AR(1) discretisation, stationary start),

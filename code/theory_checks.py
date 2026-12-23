@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Two checks of the theory section.
-(1) Table A1: covariance factor c_r and average derivative E_r[m_r'(Y)] for a bivariate Gaussian pair initialized in
+(1) Table S5: covariance factor c_r and average derivative E_r[m_r'(Y)] for a bivariate Gaussian pair initialized in
     the upper fifth of the source.
 (2) Split of the change of T when only b is doubled in dX = -l X dt + dW1, dY = (aY + bX) dt + s dW2: with w the share
     of Var(Y) due to X before doubling, c changes by the factor 2/(1+3w), so the covariance-factor term is half of the

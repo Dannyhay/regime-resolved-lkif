@@ -1,7 +1,7 @@
 """
 rlkif.py -- regime-resolved linear Liang-Kleeman information flow (LKIF).
 
-Shared estimator for the HESS paper.  Everything is deliberately elementary:
+Shared estimator for the paper.  Everything is deliberately elementary:
 
     increment regression      dY_t = a Y_t + b X_t + g'Z_t + e_t      (within a block)
     linear LKIF               T = b * c,   c = Cov(X, Y) / Var(Y)      [1/time unit of dt]
